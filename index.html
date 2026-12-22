@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lilluska01</title>
+  <style>
+    html, body { margin:0; padding:0; height:100%; overflow-x:hidden; overflow-y:auto; background:linear-gradient(135deg,#000,#111,#000); color:#eee; font-family:Arial,sans-serif; }
+    #starCanvas { position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; }
+    #content { position:relative; z-index:1; padding:20px; text-align:center; }
+    #content img.logo { width:150px; border-radius:50%; margin-bottom:10px; animation:glow 2s infinite ease-in-out; }
+    @keyframes glow { 0%,100%{box-shadow:0 0 10px #8B0000,0 0 20px #8B0000;}50%{box-shadow:0 0 30px #8B0000,0 0 40px #8B0000;} }
+    nav { margin:10px 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+    nav a { text-decoration:none; margin:0; padding:6px 12px; background:rgba(200,200,200,0.2); color:#fff; border-radius:4px; transition:background 0.2s; }
+    nav a.active, nav a:hover { background:rgba(200,200,200,0.4); }
+    section { display:none; padding:20px 0; min-height:calc(100vh - 160px); }
+    section.active { display:block; }
+    .info-box { border:2px solid #8B0000; background:rgba(0,0,0,0.5); border-radius:6px; padding:15px; max-width:600px; margin:10px auto; text-align:left; }
+    .info-box ul { margin: 10px 0; padding-left: 25px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:15px; }
+    .grid-item { border:2px solid #8B0000; background:rgba(255,255,255,0.05); padding:10px; border-radius:6px; }
+    .lang-switch { position:fixed; bottom:20px; right:20px; display:flex; gap:6px; }
+    .lang-switch span { cursor:pointer; opacity:0.7; } .lang-switch span.active{opacity:1; font-weight:bold; }
+    .lang { display:none; }
+    .intro-box {
+      border-left: 5px solid black;
+      padding-left: 15px;
+      margin: 20px 0;
+      max-width: 800px;
+      margin-inline: auto;
+      text-align: left;
+    }
+    .intro-text { font-size: 1.1em; line-height: 1.6; }
+    .setup-image-box {
+      max-width: 500px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .setup-image-box p {
+      font-size: 1.05em;
+      line-height: 1.5;
+      margin-bottom: -110px;
+    }
+    .setup-image-box img {
+      max-width: 400px;
+      height: auto;
+      border: 2px solid #8B0000;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(139, 0, 0, 0.4);
+      transform: rotate(-90deg);
+      margin-top: -30px;
+      margin-bottom: -120px;
+    }
+
+    /* Twitch Stílusok */
+    .twitch-block {
+      margin-bottom: 40px;
+    }
+    .twitch-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      max-width: 1000px;
+      margin: 20px auto;
+    }
+    .twitch-stream {
+      flex: 2;
+      min-width: 300px;
+      height: 480px;
+      border: 2px solid #8B0000;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(139, 0, 0, 0.4);
+    }
+    .twitch-chat {
+      flex: 1;
+      min-width: 280px;
+      height: 480px;
+      border: 2px solid #8B0000;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(139, 0, 0, 0.4);
+    }
+    .twitch-stream iframe, .twitch-chat iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    #skins .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 1024px) {
+      #skins .grid { grid-template-columns: repeat(2, 1fr); }
+      .twitch-stream, .twitch-chat { height: 400px; }
+    }
+    @media (max-width: 600px) {
+      #skins .grid { grid-template-columns: 1fr; }
+      .twitch-stream, .twitch-chat { height: 320px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starCanvas"></canvas>
+  <div id="content">
+    <img src="static/en.png" alt="Logo" class="logo">
+    <p><strong style="font-size:45px; font-family:'Brush Script MT', cursive; display:block; margin:10px 0;">Lilluska01</strong></p>
+
+    <p class="lang hu">Üdvözöllek az oldalamon! Itt megtalálsz néhány információt rólam, a PC konfigurációmat és más érdekességeket.</p>
+    <p class="lang en">Welcome to my page! Here you can find some information about me, my PC configuration, and more content.</p>
+
+    <nav>
+      <a href="#home" class="active"><span class="lang hu">Kezdőlap</span><span class="lang en">Home</span></a>
+      <a href="#pc"><span class="lang hu">PC Konfiguráció</span><span class="lang en">PC Setup</span></a>
+      <a href="#schools"><span class="lang hu">Tapasztalat</span><span class="lang en">Experience</span></a>
+      <a href="#twitch"><span class="lang hu">Twitch</span><span class="lang en">Twitch</span></a>
+      <a href="#skins"><span class="lang hu">Régi raktáram (CS2)</span><span class="lang en">Old Inv (CS2)</span></a>
+    </nav>
+
+
+    <section id="home" class="active">
+      <h1 class="lang hu">Rólam</h1>
+      <h1 class="lang en">About Me</h1>
+
+      <div class="info-box lang hu">
+        <strong>Játékok, amikkel a legtöbbet játszottam:</strong>
+        <ul>
+          <li>CounterStrike 2</li>
+          <li>Arena Breakout: Infinite</li>
+          <li>Valorant</li>
+          <li>Rainbow Six Siege</li>
+        </ul>
+        <p><strong>Mostanában felkapott játékom:</strong> Arena Breakout: Infinite</p>
+      </div>
+
+      <div class="intro-box lang hu">
+        <p class="intro-text">
+          22 éves mérnökinformatikus hallgató vagyok a Dunaújvárosi Egyetemen. Nem, valójában nem vagyok fiú, teljes mértékben nő vagyok, csak rövid a hajam. Az oldal még fejlesztés alatt áll, így egyelőre csak néhány információt találsz meg rólam.
+        </p>
+      </div>
+
+      <div class="info-box lang en">
+        <strong>Games I played the most:</strong>
+        <ul>
+          <li>CounterStrike 2</li>
+          <li>Arena Breakout: Infinite</li>
+          <li>Valorant</li>
+          <li>Rainbow Six Siege</li>
+        </ul>
+        <p><strong>Most recent game I play with:</strong> Arena Breakout: Infinite</p>
+      </div>
+
+      <div class="intro-box lang en">
+        <p class="intro-text">
+          I'm a 22-year-old Computer Science Engineering student at the University of Dunaújváros. And no, I'm not a guy, I'm fully female, I just have very short hair. This website is still under development, so for now you'll only find some basic information about me.
+        </p>
+      </div>
+    </section>
+
+
+    <section id="schools">
+      <h1 class="lang hu">Iskoláim</h1>
+      <h1 class="lang en">Schools Attended</h1>
+      <div class="grid" style="grid-template-columns:1fr;">
+        <div class="grid-item"><span class="lang hu">Százhalombattai Arany János Általános Iskola és Gimnázium - Matek-Infó (2018–2022)</span><span class="lang en">Arany János Elementary & High School, Százhalombatta - Math-IT (2018–2022)</span></div>
+        <div class="grid-item"><span class="lang hu">Dunaújvárosi Egyetem - Mérnökinformatika (2023–)</span><span class="lang en">University of Dunaújváros - Computer Science Engineering (2023–)</span></div>
+        <div class="grid-item"><span class="lang hu">Kandó Kálmán Egyetem - Villamosmérnök (Tervezett)</span><span class="lang en">Kandó Kálmán University - Electrical Engineering (Planned)</span></div>
+      </div>
+
+      <h1 class="lang hu">Foglalkozásaim</h1>
+      <h1 class="lang en">My professions</h1>
+      <div class="grid" style="grid-template-columns:1fr;">
+        <div class="grid-item"><span class="lang hu">Szoftverfejlesztő (Jelenleg)</span><span class="lang en">Software developer (Current)</span></div>
+        <div class="grid-item"><span class="lang hu">Logiscool - Programozás oktató</span><span class="lang en">Logiscool – Programming Educator</span></div>
+        <div class="grid-item"><span class="lang hu">Telekom - Műszaki Ügyintéző</span><span class="lang en">Telekom - Technical Support Specialist</span></div>
+        <div class="grid-item"><span class="lang hu">MÁV - Helyszíni asszisztens</span><span class="lang en">HSR - On-site Assistant</span></div>
+        <div class="grid-item"><span class="lang hu">Progress Étteremhálózat - Koordinátor</span><span class="lang en">Progress Restaurant Chain - Coordinator</span></div>
+        <div class="grid-item"><span class="lang hu">Polgárőr</span><span class="lang en">Citizen Guard</span></div>
+      </div>
+    </section>
+
+
+    <section id="pc">
+      <h1 class="lang hu" style="font-family: DM Mono;font-size:26px;">PC Konfigurációm</h1>
+      <h1 class="lang en" style="font-family: DM Mono;font-size:26px;">My PC Setup</h1>
+
+      <div class="setup-image-box">
+        <p class="lang hu">Itt egy kicsit régebbi kép a setupomról addig, míg az aktuálisról (csak néhány dolog lett cserélve) nincsen elfogadható kép.</p>
+        <p class="lang en">Here is a slightly older picture of my setup until I have an acceptable picture of the current one (only a few things have been changed).</p>
+        <img src="static/setup.jpeg" alt="PC Setup">
+      </div>
+
+      <div class="category">
+        <p class="lang hu" style="font-size:20px; text-decoration:underline; font-family: DM Mono;">Alap Hardver</p>
+        <p class="lang en" style="font-size:20px; text-decoration:underline; font-family: DM Mono;">Core Hardware</p>
+        <div class="grid">
+                      <div class="grid-item">
+              <span class="lang hu">Processzor: AMD Ryzen 7 5700X3D 3.0GHz</span>
+              <span class="lang en">CPU: AMD Ryzen 7 5700X3D 3.0GHz</span>
+            </div>
+            <div class="grid-item">
+              <span class="lang hu">Videókártya: GIGABYTE GeForce RTX 5070 WINDFORCE OC SFF 12G</span>
+              <span class="lang en">Graphics Card: GIGABYTE GeForce RTX 5070 WINDFORCE OC SFF 12G</span>
+            </div>
+            <div class="grid-item">
+              <span class="lang hu">RAM: Kingston FURY 32GB KIT DDR4 3200MHz</span>
+              <span class="lang en">RAM: Kingston FURY 32GB KIT DDR4 3200MHz</span>
+            </div>
+            <div class="grid-item">
+              <span class="lang hu">Alaplap: ASUS TUF GAMING B550-PLUS</span>
+              <span class="lang en">Motherboard: ASUS TUF GAMING B550-PLUS</span>
+            </div>
+            <div class="grid-item">
+              <span class="lang hu">HDD: Seagate 2TB BarraCuda</span>
+              <span class="lang en">HDD: Seagate 2TB BarraCuda</span>
+            </div>
+            <div class="grid-item">
+              <span class="lang hu">SSD: Samsung 990 EVO 1TB M.2</span>
+              <span class="lang en">SSD: Samsung 990 EVO 1TB M.2</span>
+            </div>
+            <div class="grid-item">
+              <span class="lang hu">Tápegység: Chieftec Photon Gold GDP-750C-RGB 750W</span>
+              <span class="lang en">Power Supply: Chieftec Photon Gold GDP-750C-RGB 750W</span>
+            </div>
+            <div class="grid-item">
+              <span class="lang hu">Gépház: Kolink Observatory RGB</span>
+              <span class="lang en">Case: Kolink Observatory RGB</span>
+            </div>
+        </div>
+      </div>
+
+      <div class="category">
+        <p class="lang hu" style="font-size:20px; text-decoration:underline; font-family: DM Mono;">Perifériák</p>
+        <p class="lang en" style="font-size:20px; text-decoration:underline; font-family: DM Mono;">Peripherals</p>
+        <div class="grid">
+                      <div class="grid-item">
+              <span class="lang hu">Egér: Logitech G502 HERO</span>
+              <span class="lang en">Mouse: Logitech G502 HERO</span>
+            </div>
+            <div class="grid-item">
+              <span class="lang hu">Egérpad: SteelSeries QcK EDGE</span>
+              <span class="lang en">Mousepad: SteelSeries QcK EDGE</span>
+            </div>
+            <div class="grid-item">
+              <span class="lang hu">Billentyűzet: ASUS TUF Gaming K3</span>
+              <span class="lang en">Keyboard: ASUS TUF Gaming K3</span>
+            </div>
+            <div class="grid-item">
+              <span class="lang hu">Fejhallgató: SteelSeries Arctis 7+</span>
+              <span class="lang en">Headset: SteelSeries Arctis 7+</span>
+            </div>
+            <div class="grid-item">
+              <span class="lang hu">Mikrofon: Auna Mic 900B LED</span>
+              <span class="lang en">Microphone: Auna Mic 900B LED</span>
+            </div>
+            <div class="grid-item">
+              <span class="lang hu">Webkamera: Logitech C922 Pro HD Stream</span>
+              <span class="lang en">Webcam: Logitech C922 Pro HD Stream</span>
+            </div>
+            <div class="grid-item">
+              <span class="lang hu">Szék: Secretlab TITAN Evo Lite - XL - SoftWeave® Fabric Cookies &amp; Cream</span>
+              <span class="lang en">Chair: Secretlab TITAN Evo Lite - XL - SoftWeave® Fabric Cookies &amp; Cream</span>
+            </div>
+        </div>
+      </div>
+
+      <div class="category">
+        <p class="lang hu" style="font-size:20px; text-decoration:underline; font-family: DM Mono;">Monitorok</p>
+        <p class="lang en" style="font-size:20px; text-decoration:underline; font-family: DM Mono;">Monitors</p>
+        <div class="grid">
+                      <div class="grid-item">
+              <span class="lang hu">AOC C27G2Z3/BK 1920x1080 16:9 0,5ms&#x27;&#x27; 280Hz</span>
+              <span class="lang en">AOC C27G2Z3/BK 1920x1080 16:9 0,5ms&#x27;&#x27; 280Hz</span>
+            </div>
+            <div class="grid-item">
+              <span class="lang hu">AOC C24G1 24 1920x1080 16:9&#x27;&#x27; 144Hz</span>
+              <span class="lang en">AOC C24G1 24 1920x1080 16:9&#x27;&#x27; 144Hz</span>
+            </div>
+            <div class="grid-item">
+              <span class="lang hu">LG M2762DP 27&#x27;&#x27; Full HD LCD 60Hz</span>
+              <span class="lang en">LG M2762DP 27&#x27;&#x27; Full HD LCD 60Hz</span>
+            </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="twitch">
+      <h1 class="lang hu">Twitch Csatornák</h1>
+      <h1 class="lang en">Twitch Channels</h1>
+
+      <div class="twitch-block">
+        <p class="lang hu">Nézd az élő adást és csatlakozz a beszélgetéshez!</p>
+        <p class="lang en">Watch the live stream and join the chat!</p>
+
+        <div class="twitch-wrapper">
+          <div class="twitch-stream">
+            <iframe
+              src="https://player.twitch.tv/?channel=lilluskaa01&parent=lilluska01.azurewebsites.net&parent=lilluska01.hu&parent=www.lilluska01.hu&parent=localhost"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="twitch-chat">
+            <iframe
+              src="https://www.twitch.tv/embed/lilluskaa01/chat?parent=lilluska01.azurewebsites.net&parent=lilluska01.hu&parent=www.lilluska01.hu&parent=localhost&darkpopout">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <hr style="border:0; border-top:1px solid #8B0000; max-width:800px; margin:40px auto;">
+
+      <div class="twitch-block">
+        <p class="lang hu" style="font-size: 1.2em; font-weight: bold;">A Barátnőm csatornájára is less rá:</p>
+        <p class="lang en" style="font-size: 1.2em; font-weight: bold;">Check out my girlfriend's channel too:</p>
+
+        <div class="twitch-wrapper">
+          <div class="twitch-stream">
+            <iframe
+              src="https://player.twitch.tv/?channel=xpiernik_&parent=lilluska01.azurewebsites.net&parent=lilluska01.hu&parent=www.lilluska01.hu&parent=localhost"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="twitch-chat">
+            <iframe
+              src="https://www.twitch.tv/embed/xpiernik_/chat?parent=lilluska01.azurewebsites.net&parent=lilluska01.hu&parent=www.lilluska01.hu&parent=localhost&darkpopout">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="skins">
+      <h1 class="lang hu">A régi raktáram</h1>
+      <h1 class="lang en">My past inventory</h1>
+      <p class="lang hu">Az itt látható skineket eladtam, mivel már nem voltam annyira oda a CS-ért. Majdnem közvetlen az után adtam el, hogy bejött a késekre való trade-up-olás, azóta se bánom. Emlékként itt hagytam az oldalamon.</p>
+      <p class="lang en">I sold the skins shown here, as I wasn't really into CS anymore. I sold them almost immediately after the knife trade-up update was introduced, and I haven't regretted it since. I left them here on my page as a memory.</p>
+      <div class="grid">
+                  <div class="grid-item">
+            <img src="static/glock.jpg" alt="Glock-18" style="width:100%; border-radius:6px;">
+            <p class="lang hu">Glock-18</p>
+            <p class="lang en">Glock-18</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/usp.jpg" alt="USP-S" style="width:100%; border-radius:6px;">
+            <p class="lang hu">USP-S</p>
+            <p class="lang en">USP-S</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/p250.jpg" alt="P250" style="width:100%; border-radius:6px;">
+            <p class="lang hu">P250</p>
+            <p class="lang en">P250</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/deagle.jpg" alt="Desert Eagle" style="width:100%; border-radius:6px;">
+            <p class="lang hu">Desert Eagle</p>
+            <p class="lang en">Desert Eagle</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/tec9.jpg" alt="Tec-9" style="width:100%; border-radius:6px;">
+            <p class="lang hu">Tec-9</p>
+            <p class="lang en">Tec-9</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/dualbaretta.jpg" alt="Dual Berettas" style="width:100%; border-radius:6px;">
+            <p class="lang hu">Dual Berettas</p>
+            <p class="lang en">Dual Berettas</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/zeusx.jpg" alt="Zeus x27" style="width:100%; border-radius:6px;">
+            <p class="lang hu">Zeus x27</p>
+            <p class="lang en">Zeus x27</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/p90.jpg" alt="P90" style="width:100%; border-radius:6px;">
+            <p class="lang hu">P90</p>
+            <p class="lang en">P90</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/mp7.jpg" alt="MP7" style="width:100%; border-radius:6px;">
+            <p class="lang hu">MP7</p>
+            <p class="lang en">MP7</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/ppbizon.jpg" alt="PP-Bizon" style="width:100%; border-radius:6px;">
+            <p class="lang hu">PP-Bizon</p>
+            <p class="lang en">PP-Bizon</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/xm.jpg" alt="XM1014" style="width:100%; border-radius:6px;">
+            <p class="lang hu">XM1014</p>
+            <p class="lang en">XM1014</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/nova.jpg" alt="Nova" style="width:100%; border-radius:6px;">
+            <p class="lang hu">Nova</p>
+            <p class="lang en">Nova</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/mac10.jpg" alt="MAC-10" style="width:100%; border-radius:6px;">
+            <p class="lang hu">MAC-10</p>
+            <p class="lang en">MAC-10</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/aug.jpg" alt="AUG" style="width:100%; border-radius:6px;">
+            <p class="lang hu">AUG</p>
+            <p class="lang en">AUG</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/famas.jpg" alt="Famas" style="width:100%; border-radius:6px;">
+            <p class="lang hu">Famas</p>
+            <p class="lang en">Famas</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/awp.jpg" alt="AWP" style="width:100%; border-radius:6px;">
+            <p class="lang hu">AWP</p>
+            <p class="lang en">AWP</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/ak.jpg" alt="AK-47" style="width:100%; border-radius:6px;">
+            <p class="lang hu">AK-47</p>
+            <p class="lang en">AK-47</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/m4a1-s.jpg" alt="M4A1-S" style="width:100%; border-radius:6px;">
+            <p class="lang hu">M4A1-S</p>
+            <p class="lang en">M4A1-S</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/sg.jpg" alt="SG 553" style="width:100%; border-radius:6px;">
+            <p class="lang hu">SG 553</p>
+            <p class="lang en">SG 553</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/ssg.jpg" alt="SSG 08" style="width:100%; border-radius:6px;">
+            <p class="lang hu">SSG 08</p>
+            <p class="lang en">SSG 08</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/knife.jpg" alt="Kés" style="width:100%; border-radius:6px;">
+            <p class="lang hu">Kés</p>
+            <p class="lang en">Knife</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/ctgloves.jpg" alt="CT Kesztyű" style="width:100%; border-radius:6px;">
+            <p class="lang hu">CT Kesztyű</p>
+            <p class="lang en">CT Gloves</p>
+          </div>
+          <div class="grid-item">
+            <img src="" alt="---" style="width:100%; border-radius:6px;">
+            <p class="lang hu">T Kesztyű (Jelenleg nincs)</p>
+            <p class="lang en">T Gloves (None at the moment)</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/ct.jpg" alt="CT Ügynök" style="width:100%; border-radius:6px;">
+            <p class="lang hu">CT Ügynök</p>
+            <p class="lang en">CT Agent</p>
+          </div>
+          <div class="grid-item">
+            <img src="static/t.jpg" alt="T Ügynök" style="width:100%; border-radius:6px;">
+            <p class="lang hu">T Ügynök</p>
+            <p class="lang en">T Agent</p>
+          </div>
+      </div>
+    </section>
+
+
+    <div class="lang-switch">
+      <span id="select-hu" class="active">HU</span> / <span id="select-en">EN</span>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{
+      e.preventDefault();
+      document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+      a.classList.add('active');
+      document.getElementById(a.getAttribute('href').substring(1)).classList.add('active');
+    }));
+
+    const btnHu=document.getElementById('select-hu'),btnEn=document.getElementById('select-en');
+    function switchLang(l){
+      document.documentElement.lang=l;
+      document.querySelectorAll('.lang').forEach(el=>el.style.display=el.classList.contains(l)?'block':'none');
+      btnHu.classList.toggle('active',l==='hu');
+      btnEn.classList.toggle('active',l==='en');
+    }
+    btnHu.onclick=()=>switchLang('hu');
+    btnEn.onclick=()=>switchLang('en');
+    switchLang('hu');
+
+    const c=document.getElementById('starCanvas'),ctx=c.getContext('2d');
+    let W,H,stars;
+    function init(){
+      W=c.width=innerWidth;
+      H=c.height=innerHeight;
+      stars=Array.from({length:150},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*W}));
+    }
+    window.onresize=init;
+    init();
+    (function f(){
+      ctx.clearRect(0,0,W,H);
+      stars.forEach(s=>{
+        s.z-=2;
+        if(s.z<=0)s.z=W;
+        const px=(s.x-W/2)*(W/s.z)+W/2,py=(s.y-H/2)*(W/s.z)+H/2,r=(W/s.z)*1.2;
+        ctx.beginPath();
+        ctx.arc(px,py,r,0,2*Math.PI);
+        ctx.fillStyle='rgba(255,255,255,0.8)';
+        ctx.fill();
+      });
+      requestAnimationFrame(f);
+    })();
+  </script>
+</body>
+</html>
